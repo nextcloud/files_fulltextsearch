@@ -11,6 +11,7 @@ namespace OCA\Files_FullTextSearch\Service;
 
 use Exception;
 use OCA\Files_FullTextSearch\ConfigLexicon;
+use OCA\Files_FullTextSearch\Exceptions\FilesNotFoundException;
 use OCA\Files_FullTextSearch\Model\FilesDocument;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Files\FileInfo;
@@ -191,6 +192,8 @@ class SearchService {
 				);
 
 				$filesDocuments[] = $filesDocument;
+			} catch (FilesNotFoundException) {
+				// ignore exception when file is not accessible for current user
 			} catch (Exception $e) {
 				$this->logger->warning('Exception while improving searchresult', ['exception' => $e]);
 			}
