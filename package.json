@@ -29,8 +29,8 @@
     "@nextcloud/l10n": "^3.4.1",
     "@nextcloud/logger": "^3.0.3",
     "@nextcloud/router": "^3.2.0",
-    "@nextcloud/vue": "^9.14.0",
-    "vue": "^3.5.44"
+    "@nextcloud/vue": "^9.14.1",
+    "vue": "^3.5.46"
   },
   "devDependencies": {
     "@nextcloud/browserslist-config": "^3.1.2",
@@ -39,8 +39,8 @@
     "@nextcloud/typings": "^1.9.1",
     "@nextcloud/vite-config": "^2.5.4",
     "@vue/tsconfig": "^0.9.1",
-    "eslint": "^10.13.0",
-    "sass": "^1.106.1",
+    "eslint": "^10.15.0",
+    "sass": "^1.108.2",
     "typescript": "^5.9.3",
     "vite": "^7.3.7"
   },
