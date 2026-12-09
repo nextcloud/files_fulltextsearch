@@ -17,6 +17,7 @@ use OCA\Files_FullTextSearch\Service\GroupFoldersService;
 use OCA\Files_FullTextSearch\Service\LocalFilesService;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Comments\ICommentsManager;
+use OCP\Files\Cache\IFileAccess;
 use OCP\Files\Config\ICachedMountFileInfo;
 use OCP\Files\Config\IUserMountCache;
 use OCP\Files\IRootFolder;
@@ -74,6 +75,7 @@ class FilesServiceUserWithAccessTest extends TestCase {
 			$this->createMock(IFullTextSearchManager::class),
 			$this->createMock(LoggerInterface::class),
 			$userMountCache,
+			$this->createMock(IFileAccess::class),
 		);
 
 		$this->assertSame($expected, $service->getUserWithAccess(42));
