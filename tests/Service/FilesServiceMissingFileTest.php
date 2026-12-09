@@ -19,6 +19,7 @@ use OCA\Files_FullTextSearch\Service\GroupFoldersService;
 use OCA\Files_FullTextSearch\Service\LocalFilesService;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Comments\ICommentsManager;
+use OCP\Files\Cache\IFileAccess;
 use OCP\Files\Config\IUserMountCache;
 use OCP\Files\IRootFolder;
 use OCP\Files\ISetupManager;
@@ -72,6 +73,7 @@ class FilesServiceMissingFileTest extends TestCase {
 			$this->createMock(IFullTextSearchManager::class),
 			$this->createMock(LoggerInterface::class),
 			$this->createMock(IUserMountCache::class),
+			$this->createMock(IFileAccess::class),
 		);
 	}
 
