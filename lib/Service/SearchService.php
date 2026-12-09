@@ -174,6 +174,12 @@ class SearchService {
 			try {
 				$filesDocument = FilesDocument::fromIndexDocument($indexDocument);
 				$this->setDocumentInfo($filesDocument);
+				// only list files whose content is available to the user
+				if ($filesDocument->getInfo('type') !== FileInfo::TYPE_FOLDER
+					&& !$this->filesService->canSeeContent($this->userId, (int)$filesDocument->getId())) {
+					continue;
+				}
+
 				$this->setDocumentTitle($filesDocument);
 				$this->setDocumentLink($filesDocument);
 

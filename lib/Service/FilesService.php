@@ -35,6 +35,7 @@ use OCP\Files\IRootFolder;
 use OCP\Files\Node;
 use OCP\Files\NotFoundException;
 use OCP\Files\NotPermittedException;
+use OCP\Files\Storage\ISharedStorage;
 use OCP\Files\StorageNotAvailableException;
 use OCP\FullTextSearch\IFullTextSearchManager;
 use OCP\FullTextSearch\Model\IIndex;
@@ -450,6 +451,26 @@ class FilesService {
 		return array_shift($files);
 	}
 
+
+	/**
+	 * Whether the content of the file is available to the user through at least
+	 * one of the places the file is reachable from.
+	 */
+	public function canSeeContent(string $userId, int $fileId): bool {
+		foreach ($this->rootFolder->getUserFolder($userId)->getById($fileId) as $node) {
+			$storage = $node->getStorage();
+			if (!$storage->instanceOfStorage(ISharedStorage::class)) {
+				return true;
+			}
+
+			/** @var ISharedStorage $storage */
+			if ($storage->getShare()->canSeeContent()) {
+				return true;
+			}
+		}
+
+		return false;
+	}
 
 	/**
 	 * @param IIndex $index
