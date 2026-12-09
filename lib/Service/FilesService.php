@@ -26,12 +26,14 @@ use OCA\Files_FullTextSearch\Tools\Traits\TArrayTools;
 use OCP\App\IAppManager;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Comments\ICommentsManager;
+use OCP\Files\Cache\IFileAccess;
 use OCP\Files\Config\IUserMountCache;
 use OCP\Files\File;
 use OCP\Files\FileInfo;
 use OCP\Files\Folder;
 use OCP\Files\InvalidPathException;
 use OCP\Files\IRootFolder;
+use OCP\Files\Mount\IMountPoint;
 use OCP\Files\Node;
 use OCP\Files\NotFoundException;
 use OCP\Files\NotPermittedException;
@@ -86,6 +88,7 @@ class FilesService {
 		private IFullTextSearchManager $fullTextSearchManager,
 		private LoggerInterface $logger,
 		private readonly IUserMountCache $userMountCache,
+		private readonly IFileAccess $fileAccess,
 	) {
 	}
 
@@ -576,6 +579,44 @@ class FilesService {
 	}
 
 	/**
+	 * A file on an unavailable storage cannot be found either, but must not be
+	 * removed from the index while it is still in the file cache.
+	 *
+	 * @throws StorageNotAvailableException
+	 */
+	private function assertStorageAvailable(IIndex $index): void {
+		$entry = $this->fileAccess->getByFileId((int)$index->getDocumentId());
+		if ($entry === null) {
+			return;
+		}
+
+		$userRoot = '/' . $index->getOwnerId() . '/';
+		$mounts = [$this->rootFolder->getMount($userRoot), ...$this->rootFolder->getMountsIn($userRoot . 'files')];
+		$hasUnavailableMount = false;
+		foreach ($mounts as $mount) {
+			if (!$this->isStorageAvailable($mount)) {
+				$hasUnavailableMount = true;
+			} elseif ($mount->getNumericStorageId() === $entry->getStorageId()) {
+				// the storage of the file is reachable, so the file is gone for another reason
+				return;
+			}
+		}
+
+		if ($hasUnavailableMount) {
+			throw new StorageNotAvailableException('Storage of file ' . $index->getDocumentId() . ' is not available');
+		}
+	}
+
+	private function isStorageAvailable(IMountPoint $mount): bool {
+		try {
+			$storage = $mount->getStorage();
+			return $storage !== null && ($storage->getAvailability()['available'] ?? true) !== false;
+		} catch (StorageNotAvailableException) {
+			return false;
+		}
+	}
+
+	/**
 	 * @param IIndex $index
 	 *
 	 * @return FilesDocument
@@ -592,6 +633,10 @@ class FilesService {
 				throw new Exception();
 			}
 		} catch (Exception $e) {
+			if ($e instanceof FilesNotFoundException) {
+				$this->assertStorageAvailable($index);
+			}
+
 			$index->setStatus(IIndex::INDEX_REMOVE);
 			$document = new FilesDocument($index->getProviderId(), $index->getDocumentId());
 			$document->setIndex($index);
