@@ -711,7 +711,8 @@ class FilesService {
 		}
 
 		$textMimes = [
-			'application/epub+zip'
+			'application/epub+zip',
+			'application/json',
 		];
 
 		foreach ($textMimes as $mime) {
