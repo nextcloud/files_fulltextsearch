@@ -690,7 +690,8 @@ class FilesService {
 		}
 
 		$textMimes = [
-			'application/epub+zip'
+			'application/epub+zip',
+			'application/json',
 		];
 
 		foreach ($textMimes as $mime) {
@@ -698,12 +699,6 @@ class FilesService {
 				$parsed = self::MIMETYPE_TEXT;
 				throw new KnownFileMimeTypeException();
 			}
-		}
-
-		// 20260520 Parse JSON files as TEXT files
-		if ($mimeType === 'application/json') {
-			$parsed = self::MIMETYPE_TEXT;
-			throw new KnownFileMimeTypeException();
 		}
 
 		$this->parseMimeTypeTextByExtension($mimeType, $extension, $parsed);
