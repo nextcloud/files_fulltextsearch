@@ -13,7 +13,9 @@ use OCA\Files_FullTextSearch\ConfigLexicon;
 use OCA\Files_FullTextSearch\Service\GroupFoldersService;
 use OCA\Files_FullTextSearch\Service\LocalFilesService;
 use OCA\GroupFolders\Folder\FolderManager;
+use OCA\GroupFolders\Mount\MountProvider;
 use OCP\AppFramework\Services\IAppConfig;
+use OCP\Files\Config\IMountProviderCollection;
 use OCP\Files\Folder;
 use OCP\Files\IRootFolder;
 use OCP\Files\ISetupManager;
@@ -43,6 +45,9 @@ abstract class GroupFoldersTestCase extends TestCase {
 	#[\Override]
 	protected function setUp(): void {
 		parent::setUp();
+
+		// Test\TestCase::tearDownAfterClass() resets the mount providers to the core ones only
+		Server::get(IMountProviderCollection::class)->registerProvider(Server::get(MountProvider::class));
 
 		$alice = $this->createUser(self::ALICE, 'test');
 		$bob = $this->createUser(self::BOB, 'test');
