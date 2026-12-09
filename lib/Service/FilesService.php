@@ -27,6 +27,7 @@ use OCP\App\IAppManager;
 use OCP\AppFramework\IAppContainer;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Comments\ICommentsManager;
+use OCP\Files\Config\IUserMountCache;
 use OCP\Files\File;
 use OCP\Files\FileInfo;
 use OCP\Files\Folder;
@@ -87,6 +88,7 @@ class FilesService {
 		private ExtensionService $extensionService,
 		private IFullTextSearchManager $fullTextSearchManager,
 		private LoggerInterface $logger,
+		private readonly IUserMountCache $userMountCache,
 	) {
 	}
 
@@ -451,6 +453,20 @@ class FilesService {
 		return array_shift($files);
 	}
 
+
+	/**
+	 * Returns a user that can reach the file through their files, if any.
+	 */
+	public function getUserWithAccess(int $fileId): ?string {
+		foreach ($this->userMountCache->getMountsForFileId($fileId) as $mount) {
+			$userId = $mount->getUser()->getUID();
+			if (str_starts_with($mount->getPath(), '/' . $userId . '/files/')) {
+				return $userId;
+			}
+		}
+
+		return null;
+	}
 
 	/**
 	 * Whether the content of the file is available to the user through at least
