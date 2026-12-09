@@ -22,6 +22,7 @@ use OCA\Files_FullTextSearch\Tests\GroupFoldersTestCase;
 use OCP\App\IAppManager;
 use OCP\AppFramework\Services\IAppConfig;
 use OCP\Comments\ICommentsManager;
+use OCP\Files\Config\IUserMountCache;
 use OCP\FullTextSearch\IFullTextSearchManager;
 use OCP\FullTextSearch\Model\IIndexOptions;
 use OCP\IURLGenerator;
@@ -63,6 +64,7 @@ class FilesServiceGroupFoldersTest extends GroupFoldersTestCase {
 			extensionService: $this->createMock(ExtensionService::class),
 			fullTextSearchManager: $this->createMock(IFullTextSearchManager::class),
 			logger: $this->createMock(LoggerInterface::class),
+			userMountCache: $this->createMock(IUserMountCache::class),
 		);
 	}
 
