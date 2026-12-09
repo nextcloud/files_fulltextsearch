@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace OCA\Files_FullTextSearch\AppInfo;
 
 use OCA\Files_FullTextSearch\ConfigLexicon;
+use OCA\Files_FullTextSearch\Listeners\FileCacheChanged;
 use OCA\Files_FullTextSearch\Listeners\FileChanged;
 use OCA\Files_FullTextSearch\Listeners\FileCreated;
 use OCA\Files_FullTextSearch\Listeners\FileDeleted;
@@ -20,6 +21,9 @@ use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use OCP\Files\Cache\CacheEntryInsertedEvent;
+use OCP\Files\Cache\CacheEntryRemovedEvent;
+use OCP\Files\Cache\CacheEntryUpdatedEvent;
 use OCP\Files\Events\Node\NodeCreatedEvent;
 use OCP\Files\Events\Node\NodeDeletedEvent;
 use OCP\Files\Events\Node\NodeRenamedEvent;
@@ -53,6 +57,10 @@ class Application extends App implements IBootstrap {
 		$context->registerEventListener(NodeWrittenEvent::class, FileChanged::class);
 		$context->registerEventListener(NodeRenamedEvent::class, FileRenamed::class);
 		$context->registerEventListener(NodeDeletedEvent::class, FileDeleted::class);
+
+		$context->registerEventListener(CacheEntryInsertedEvent::class, FileCacheChanged::class);
+		$context->registerEventListener(CacheEntryUpdatedEvent::class, FileCacheChanged::class);
+		$context->registerEventListener(CacheEntryRemovedEvent::class, FileCacheChanged::class);
 
 		$context->registerEventListener(ShareCreatedEvent::class, ShareCreated::class);
 		$context->registerEventListener(ShareDeletedEvent::class, ShareDeleted::class);
