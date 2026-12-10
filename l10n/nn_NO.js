@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Files" : "Filer",
     "Group folders" : "Gruppemapper",
+    "Maximum file size" : "Maksimal filstorleik",
     "Results" : "Resultat",
     "files" : "files",
     "Name" : "Namn",
