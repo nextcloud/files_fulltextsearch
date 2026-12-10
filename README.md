@@ -17,3 +17,10 @@ It allows you to index the content of your users' files.
 
 [Can be found on the Wiki](https://github.com/nextcloud/files_fulltextsearch/wiki)
 
+## Audit log
+
+With the Auditing / Logging app (`admin_audit`) enabled, these actions are written to the audit log:
+
+| Operation | Logged when |
+| --- | --- |
+| `files_fulltextsearch.settings.updated` | An admin changes the files full text search settings in the admin settings or with `occ files_fulltextsearch:configure` (setting names are logged, not their values) |
