@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 namespace OCA\Files_FullTextSearch\Service;
 
+use OCA\Files_FullTextSearch\AuditLog\Operation;
 use OCA\Files_FullTextSearch\ConfigLexicon;
 use OCA\Files_FullTextSearch\Model\FilesDocument;
 use OCP\AppFramework\Services\IAppConfig;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\FullTextSearch\Model\IIndex;
 
 /**
@@ -22,6 +24,7 @@ use OCP\FullTextSearch\Model\IIndex;
 class ConfigService {
 	public function __construct(
 		private readonly IAppConfig $appConfig,
+		private readonly IEventDispatcher $eventDispatcher,
 	) {
 	}
 
@@ -43,12 +46,14 @@ class ConfigService {
 	}
 
 	public function setConfig(array $save): void {
+		$updated = [];
 		foreach (array_keys($save) as $k) {
 			switch ($k) {
 				case ConfigLexicon::FILES_EXTERNAL:
 				case ConfigLexicon::FILES_SIZE:
 				case ConfigLexicon::FILES_CHUNK_SIZE:
 					$this->appConfig->setAppValueInt($k, $save[$k]);
+					$updated[] = $k;
 					break;
 
 				case ConfigLexicon::FILES_LOCAL:
@@ -58,8 +63,16 @@ class ConfigService {
 				case ConfigLexicon::FILES_ZIP:
 				case ConfigLexicon::FILES_OPEN_RESULT_DIRECTLY:
 					$this->appConfig->setAppValueBool($k, (bool)$save[$k]);
+					$updated[] = $k;
 					break;
 			}
+		}
+
+		if ($updated !== []) {
+			$this->eventDispatcher->dispatchTyped(Operation::SettingsUpdated->event(
+				'Files full text search settings were changed: %s',
+				['keys' => implode(', ', $updated)],
+			));
 		}
 	}
 
