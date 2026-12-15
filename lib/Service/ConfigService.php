@@ -9,11 +9,11 @@ declare(strict_types=1);
 
 namespace OCA\Files_FullTextSearch\Service;
 
+use OCA\Files_FullTextSearch\AuditLog\AuditLogger;
 use OCA\Files_FullTextSearch\AuditLog\Operation;
 use OCA\Files_FullTextSearch\ConfigLexicon;
 use OCA\Files_FullTextSearch\Model\FilesDocument;
 use OCP\AppFramework\Services\IAppConfig;
-use OCP\EventDispatcher\IEventDispatcher;
 use OCP\FullTextSearch\Model\IIndex;
 
 /**
@@ -24,7 +24,7 @@ use OCP\FullTextSearch\Model\IIndex;
 class ConfigService {
 	public function __construct(
 		private readonly IAppConfig $appConfig,
-		private readonly IEventDispatcher $eventDispatcher,
+		private readonly AuditLogger $auditLogger,
 	) {
 	}
 
@@ -69,10 +69,11 @@ class ConfigService {
 		}
 
 		if ($updated !== []) {
-			$this->eventDispatcher->dispatchTyped(Operation::SettingsUpdated->event(
+			$this->auditLogger->log(
+				Operation::SettingsUpdated,
 				'Files full text search settings were changed: %s',
 				['keys' => implode(', ', $updated)],
-			));
+			);
 		}
 	}
 
