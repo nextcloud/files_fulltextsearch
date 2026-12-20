@@ -15,10 +15,12 @@ use OCA\Files_FullTextSearch\Listeners\FileChanged;
 use OCA\Files_FullTextSearch\Listeners\FileCreated;
 use OCA\Files_FullTextSearch\Listeners\FileDeleted;
 use OCA\Files_FullTextSearch\Listeners\FileRenamed;
+use OCA\Files_FullTextSearch\Listeners\FileRestored;
 use OCA\Files_FullTextSearch\Listeners\ShareCreated;
 use OCA\Files_FullTextSearch\Listeners\ShareDeleted;
 use OCA\Files_FullTextSearch\Listeners\TagAssigned;
 use OCA\Files_FullTextSearch\Listeners\TagUnassigned;
+use OCA\Files_Trashbin\Events\NodeRestoredEvent;
 use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
@@ -56,6 +58,7 @@ class Application extends App implements IBootstrap {
 		$context->registerEventListener(NodeWrittenEvent::class, FileChanged::class);
 		$context->registerEventListener(NodeRenamedEvent::class, FileRenamed::class);
 		$context->registerEventListener(NodeDeletedEvent::class, FileDeleted::class);
+		$context->registerEventListener(NodeRestoredEvent::class, FileRestored::class);
 
 		$context->registerEventListener(CacheEntryInsertedEvent::class, FileCacheChanged::class);
 		$context->registerEventListener(CacheEntryUpdatedEvent::class, FileCacheChanged::class);

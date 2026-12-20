@@ -34,6 +34,7 @@ parameters:
 		- tests/stubs/oca_files_external_service_globalstoragesservice.php
 		- tests/stubs/oca_files_external_service_storagesservice.php
 		- tests/stubs/oca_files_external_lib_storageconfig.php
+		- tests/stubs/oca_files_trashbin_events_noderestoredevent.php
 		- tests/stubs/doctrine_dbal_types_type.php
 		- tests/stubs/doctrine_dbal_arrayparametertype.php
 		- tests/stubs/doctrine_dbal_schema_abstractasset.php
