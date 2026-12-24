@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Files" : "Archivos",
     "Group folders" : "Carpetas de grupo",
+    "Maximum file size" : "Tamaño máximo de archivo",
     "files" : "archivos",
     "Go to folder" : "Ir a la carpeta",
     "Name" : "Nombre",
