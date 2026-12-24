@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Files" : "Skedarët",
     "Group folders" : "Dosjet e grupit",
+    "Maximum file size" : "Madhësia maksimale e skedarit",
     "files" : "skedarë",
     "Go to folder" : "Shko te dosja",
     "Name" : "Emri",

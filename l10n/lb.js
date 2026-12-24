@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Files" : "Fichieren",
     "Sources" : "Sourcen",
+    "Maximum file size" : "Maximal Fichiersgréisst",
     "files" : "files",
     "Name" : "Numm",
     "Modified" : "Geännert",
