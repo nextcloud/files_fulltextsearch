@@ -12,6 +12,7 @@ OC.L10N.register(
     "Extension to the _Full text search_ app to index your users' files." : "Extensión a la aplicación _Full text search_  para indexar tus archivos de usuarios.",
     "Local Files" : "Archivos locales",
     "External Files" : "Archivos externos",
+    "Maximum file size" : "Tamaño máximo de archivo",
     "Results" : "Resultados",
     "files" : "archivos",
     "Go to folder" : "Ir a la carpeta",

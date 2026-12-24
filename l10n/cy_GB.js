@@ -2,6 +2,7 @@ OC.L10N.register(
     "files_fulltextsearch",
     {
     "Files" : "Ffeiliau",
+    "Maximum file size" : "Maint mwyaf ffeil",
     "files" : "files",
     "Name" : "Enw",
     "Modified" : "Addaswyd",

@@ -2,6 +2,7 @@ OC.L10N.register(
     "files_fulltextsearch",
     {
     "Files" : "Datoteke",
+    "Maximum file size" : "Najveća veličina datoteke",
     "files" : "files",
     "Name" : "Ime",
     "Modified" : "Izmijenjeno",
