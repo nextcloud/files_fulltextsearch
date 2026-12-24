@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Files" : "Файлы",
     "Extension" : "Пашырэнне",
+    "Maximum file size" : "Максімальны памер файла",
     "Results" : "Вынікі",
     "files" : "файлы",
     "Name" : "Назва",

@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Files" : "Ficheros",
     "Extension" : "Estensión",
+    "Maximum file size" : "Talla máxima de ficheru",
     "Results" : "Resultaos",
     "Open folder" : "Abrir la carpeta",
     "Name" : "Nome",
