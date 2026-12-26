@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Files" : "Lêer ",
     "Group folders" : "Groepvouers",
+    "Maximum file size" : "Maksimum lêergrootte",
     "files" : "lêers",
     "Go to folder" : "Gaan na vouer",
     "Name" : "Naam",
