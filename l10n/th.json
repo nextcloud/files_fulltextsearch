@@ -1,5 +1,6 @@
 { "translations": {
     "Files" : "ไฟล์",
+    "Maximum file size" : "ขนาดไฟล์สูงสุด",
     "Results" : "ผลลัพธ์",
     "files" : "ไฟล์",
     "Name" : "ชื่อ",
