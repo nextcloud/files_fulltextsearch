@@ -2,6 +2,7 @@ OC.L10N.register(
     "files_fulltextsearch",
     {
     "Files" : "ไฟล์",
+    "Maximum file size" : "ขนาดไฟล์สูงสุด",
     "Results" : "ผลลัพธ์",
     "files" : "ไฟล์",
     "Name" : "ชื่อ",
