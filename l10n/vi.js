@@ -3,6 +3,7 @@ OC.L10N.register(
     {
     "Files" : "Tệp tin",
     "Extension" : "Tiện ích",
+    "Maximum file size" : "Kích thước tệp tối đa",
     "Results" : "Kết quả",
     "files" : "files",
     "Name" : "Tên",
