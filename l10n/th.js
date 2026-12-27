@@ -2,6 +2,8 @@ OC.L10N.register(
     "files_fulltextsearch",
     {
     "Files" : "ไฟล์",
+    "Group folders" : "โฟลเดอร์กลุ่ม (Group folders)",
+    "Types" : "ประเภท",
     "Maximum file size" : "ขนาดไฟล์สูงสุด",
     "Results" : "ผลลัพธ์",
     "files" : "ไฟล์",
