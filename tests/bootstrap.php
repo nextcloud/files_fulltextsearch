@@ -17,4 +17,4 @@ if (!defined('PHPUNIT_RUN')) {
 require_once __DIR__ . '/../../../lib/base.php';
 require_once __DIR__ . '/../../../tests/autoload.php';
 
-Server::get(IAppManager::class)->loadApps(['groupfolders', 'files_fulltextsearch']);
+Server::get(IAppManager::class)->loadApps(['groupfolders', 'files_trashbin', 'files_fulltextsearch']);
