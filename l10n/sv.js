@@ -41,7 +41,7 @@ OC.L10N.register(
     "Size" : "Storlek",
     "Could not copy \"{file}\", target exists" : "Det gick inte att kopiera ”{file}” eftersom målet redan finns",
     "Could not copy \"{file}\"" : "Det gick inte att kopiera ”{file}”",
-    "Copied {origin} inside {destination}" : "Kopierade {origin} till {destination}",
+    "Copied {origin} inside {destination}" : "{origin} kopierades till {destination}",
     "Copied {origin} and {nbfiles} other files inside {destination}" : "Kopierade {origin} och {nbfiles} andra filer till {destination}",
     "Index the content of external files." : "Indexera innehållet i externa filer."
 },
